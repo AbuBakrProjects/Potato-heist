@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>Potato Heist</title><style>
+*{box-sizing:border-box}body{margin:0;background:#10150f;color:#eee;text-align:center;font:42px monospace}h1{margin:66px 0 15px;font-size:78px}#s{color:#9f9;font-size:42px}.f{position:relative;width:1080px;height:570px;margin:54px auto;background:#26351d;border:6px solid #53664a;border-radius:42px;overflow:hidden}.p{position:absolute;font-style:normal;font-size:84px;cursor:pointer}.p:hover{transform:scale(1.25)}#g{position:absolute;top:225px;font-style:normal;font-size:96px;z-index:2}#g:after{content:"";position:absolute;top:-75px;width:360px;height:240px;background:#f4433625;z-index:-1;pointer-events:none}#g.r:after{left:48px}#g.l:after{right:48px}.o{position:absolute;inset:0;background:#000c;display:none;place-items:center;z-index:5;font-size:69px}.o button{display:block;margin:36px auto;padding:21px 42px;border:0;border-radius:18px;cursor:pointer;font:42px monospace}small{color:#888;font-size:36px}
+</style><h1>🥔 POTATO HEIST</h1><p id=s>STOLEN 0/10</p><div class=f id=f><i id=g>👮</i><div class=o id=o><span id=m></span><button onclick=location.reload()>RETRY</button></div></div><small>Steal the potatoes when the guard isn't looking.</small><script>
+let x=0,d=1,s=0,a,spots=[[45,45],[225,330],[375,75],[525,405],[675,45],[810,315],[945,105],[120,210],[435,240],[720,195]];
+spots.forEach(q=>{let p=document.createElement('i');p.className='p';p.textContent='🥔';p.style.cssText=`left:${q[0]}px;top:${q[1]}px`;f.append(p);p.onclick=()=>{
+let z=p.offsetLeft,w=p.offsetWidth,y=p.offsetTop,h=p.offsetHeight;
+if(y<390&&y+h>150&&(d>0?z<x+408&&z+w>x+48:z<x+48&&z+w>x-312)){
+m.textContent='CAUGHT! 👮';o.style.display='grid';cancelAnimationFrame(a);return}
+p.remove();s++;document.querySelector('#s').textContent=`STOLEN ${s}/10`;
+if(s>9)m.textContent='HEIST COMPLETE! 🥔',o.style.display='grid',cancelAnimationFrame(a)
+}});
+function go(){x+=d*3*(1+s/3);if(x>984||x<0)d=-d;g.style.left=x+'px';g.className=d>0?'r':'l';a=requestAnimationFrame(go)}go()
+</script>
